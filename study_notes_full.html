@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete Programming Study Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f1117;--bg2:#161b27;--bg3:#1c2235;--bg4:#222840;
+  --border:#2d3654;--border2:#3d4a6e;
+  --text:#e8ecf4;--text2:#9aa5c4;--text3:#6b7699;
+  --indigo:#7c8ff0;--indigo2:#a5b0f5;--indigo-bg:#1a1f3a;
+  --green:#4ade80;--green2:#86efac;--green-bg:#0f2318;
+  --amber:#fbbf24;--amber2:#fcd34d;--amber-bg:#231a08;
+  --pink:#f472b6;--pink2:#f9a8d4;--pink-bg:#2a1020;
+  --teal:#2dd4bf;--teal2:#5eead4;--teal-bg:#0d2220;
+  --purple:#a78bfa;--purple2:#c4b5fd;--purple-bg:#1e1630;
+  --red:#f87171;--red2:#fca5a5;--red-bg:#2a1010;
+  --blue:#60a5fa;--blue2:#93c5fd;--blue-bg:#0f1f35;
+  --orange:#fb923c;--orange2:#fdba74;--orange-bg:#251508;
+  --mono:'IBM Plex Mono',monospace;
+  --sans:'IBM Plex Sans',sans-serif;
+  --serif:'IBM Plex Serif',serif;
+  --radius:6px;--radius2:10px;--radius3:14px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:15px;line-height:1.75;color:var(--text);background:var(--bg);min-height:100vh}
+
+/* ---- SIDEBAR ---- */
+.layout{display:flex;min-height:100vh}
+.sidebar{width:260px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);padding:1.5rem 0;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sidebar-title{font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);padding:0 1.25rem;margin-bottom:0.75rem}
+.nav-item{display:flex;align-items:center;gap:0.6rem;padding:0.45rem 1.25rem;cursor:pointer;color:var(--text2);font-size:0.85rem;transition:all 0.15s;border-left:2px solid transparent;text-decoration:none}
+.nav-item:hover{color:var(--text);background:var(--bg3);border-left-color:var(--border2)}
+.nav-item.active{color:var(--indigo2);background:var(--indigo-bg);border-left-color:var(--indigo)}
+.nav-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.nav-divider{height:1px;background:var(--border);margin:0.75rem 1.25rem}
+.nav-sub{padding-left:2rem;font-size:0.8rem;color:var(--text3)}
+.nav-sub:hover{color:var(--text2)}
+
+/* ---- MAIN ---- */
+.main{flex:1;padding:3rem 3.5rem;max-width:900px}
+@media(max-width:900px){.sidebar{display:none}.main{padding:2rem 1.5rem}}
+
+/* ---- HERO ---- */
+.hero{margin-bottom:3rem;padding-bottom:2rem;border-bottom:1px solid var(--border)}
+.hero-tag{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--indigo);font-weight:600;margin-bottom:0.5rem}
+.hero h1{font-family:var(--mono);font-size:1.9rem;font-weight:600;color:var(--text);line-height:1.2;margin-bottom:0.75rem}
+.hero p{color:var(--text2);font-size:0.95rem;max-width:560px}
+.topic-pills{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1rem}
+.pill{font-size:0.75rem;padding:3px 10px;border-radius:99px;font-family:var(--mono);border:1px solid}
+
+/* ---- SECTIONS ---- */
+section{margin-bottom:4rem;scroll-margin-top:2rem}
+.sec-header{display:flex;align-items:baseline;gap:0.75rem;margin-bottom:1.75rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border)}
+.sec-num{font-family:var(--mono);font-size:0.8rem;color:var(--text3);flex-shrink:0}
+.sec-title{font-size:1.35rem;font-weight:600}
+.sec-badge{margin-left:auto;font-size:0.7rem;font-family:var(--mono);padding:2px 8px;border-radius:4px;flex-shrink:0}
+
+/* ---- SUBSECTIONS ---- */
+h3{font-size:1rem;font-weight:600;color:var(--text);margin:2rem 0 0.75rem;display:flex;align-items:center;gap:0.5rem}
+h3::before{content:'';display:inline-block;width:3px;height:14px;border-radius:2px;flex-shrink:0}
+h4{font-size:0.9rem;font-weight:600;color:var(--text2);margin:1rem 0 0.4rem}
+p{color:var(--text2);margin-bottom:0.6rem;font-size:0.92rem}
+
+/* ---- CODE ---- */
+pre{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius2);padding:1.1rem 1.25rem;margin:0.75rem 0 1.25rem;overflow-x:auto;font-family:var(--mono);font-size:0.82rem;line-height:1.7}
+code{font-family:var(--mono);font-size:0.82em;background:var(--bg3);border:1px solid var(--border);padding:1px 5px;border-radius:3px;color:var(--indigo2)}
+.kw{color:#c792ea}.fn{color:#82aaff}.str{color:#c3e88d}.cm{color:#546e7a;font-style:italic}
+.num{color:#f78c6c}.tp{color:#ffcb6b}.op{color:#89ddff}.var{color:#eeffff}
+
+/* ---- CARDS ---- */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:1.25rem 1.4rem;margin-bottom:1rem}
+.card-title{font-size:0.85rem;font-weight:600;margin-bottom:0.6rem;color:var(--text)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;margin-bottom:1rem}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem;margin-bottom:1rem}
+@media(max-width:700px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+
+/* ---- CALLOUTS ---- */
+.tip{background:var(--green-bg);border-left:3px solid var(--green);border-radius:0 var(--radius) var(--radius) 0;padding:0.7rem 1rem;margin:0.75rem 0;font-size:0.88rem;color:var(--green2)}
+.warn{background:var(--amber-bg);border-left:3px solid var(--amber);border-radius:0 var(--radius) var(--radius) 0;padding:0.7rem 1rem;margin:0.75rem 0;font-size:0.88rem;color:var(--amber2)}
+.exam{background:var(--red-bg);border-left:3px solid var(--red);border-radius:0 var(--radius) var(--radius) 0;padding:0.7rem 1rem;margin:0.75rem 0;font-size:0.88rem;color:var(--red2)}
+.info{background:var(--blue-bg);border-left:3px solid var(--blue);border-radius:0 var(--radius) var(--radius) 0;padding:0.7rem 1rem;margin:0.75rem 0;font-size:0.88rem;color:var(--blue2)}
+
+/* ---- TABLES ---- */
+table{width:100%;border-collapse:collapse;margin:0.75rem 0 1.25rem;font-size:0.85rem}
+th{background:var(--bg3);color:var(--text);padding:0.5rem 0.8rem;text-align:left;border:1px solid var(--border);font-weight:600;font-size:0.8rem}
+td{padding:0.45rem 0.8rem;border:1px solid var(--border);color:var(--text2);vertical-align:top}
+tr:nth-child(even) td{background:var(--bg2)}
+
+/* ---- TRACE BOXES ---- */
+.trace{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius2);padding:1rem 1.25rem;margin:0.75rem 0;font-family:var(--mono);font-size:0.8rem}
+.trace-row{display:flex;gap:1rem;padding:0.2rem 0;border-bottom:1px solid var(--border)}
+.trace-row:last-child{border-bottom:none}
+.trace-label{color:var(--text3);min-width:90px;flex-shrink:0}
+.trace-val{color:var(--indigo2)}
+.trace-note{color:var(--text3);font-style:italic;margin-left:auto}
+
+/* ---- FLOW ---- */
+.flow{display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin:0.75rem 0}
+.fbox{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:0.3rem 0.7rem;font-family:var(--mono);font-size:0.8rem;color:var(--text)}
+.farrow{color:var(--text3);font-size:1.1rem}
+
+/* ---- MEMORY VIS ---- */
+.mem{display:flex;gap:2px;margin:0.75rem 0;align-items:flex-start}
+.mem-cell{min-width:52px;text-align:center}
+.mem-box{background:var(--bg3);border:1px solid var(--border2);padding:0.4rem;font-family:var(--mono);font-size:0.8rem;color:var(--teal2)}
+.mem-idx{font-size:0.7rem;color:var(--text3);margin-top:3px}
+.mem-highlight{border-color:var(--teal)!important;background:var(--teal-bg)!important}
+
+/* ---- SECTION COLORS ---- */
+.s1 .sec-title{color:var(--indigo2)} .s1 h3::before{background:var(--indigo)}
+.s2 .sec-title{color:var(--green2)} .s2 h3::before{background:var(--green)}
+.s3 .sec-title{color:var(--amber2)} .s3 h3::before{background:var(--amber)}
+.s4 .sec-title{color:var(--pink2)} .s4 h3::before{background:var(--pink)}
+.s5 .sec-title{color:var(--teal2)} .s5 h3::before{background:var(--teal)}
+.s6 .sec-title{color:var(--purple2)} .s6 h3::before{background:var(--purple)}
+.s7 .sec-title{color:var(--red2)} .s7 h3::before{background:var(--red)}
+.s8 .sec-title{color:var(--blue2)} .s8 h3::before{background:var(--blue)}
+.s9 .sec-title{color:var(--orange2)} .s9 h3::before{background:var(--orange)}
+
+/* checklist */
+.checklist label{display:flex;gap:0.6rem;align-items:flex-start;margin-bottom:0.5rem;cursor:pointer;font-size:0.88rem;color:var(--text2)}
+.checklist input{margin-top:3px;accent-color:var(--indigo)}
+.checklist input:checked+span{color:var(--text3);text-decoration:line-through}
+.check-grid{columns:2;gap:2rem}
+@media(max-width:600px){.check-grid{columns:1}}
+
+/* misc */
+.tag{font-size:0.72rem;font-family:var(--mono);padding:2px 7px;border-radius:3px;border:1px solid;display:inline-block;margin:1px}
+.output{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:0.6rem 1rem;font-family:var(--mono);font-size:0.82rem;color:var(--green2);margin:0.5rem 0}
+.inline-note{font-size:0.8rem;color:var(--text3);font-style:italic;margin-left:0.5rem}
+ul,ol{padding-left:1.4rem;color:var(--text2);font-size:0.9rem;margin-bottom:0.6rem}
+li{margin-bottom:0.3rem}
+strong{color:var(--text);font-weight:600}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-title">Study Notes</div>
+  <a class="nav-item" href="#s1"><span class="nav-dot" style="background:#7c8ff0"></span>1. Data Types &amp; Expressions</a>
+  <a class="nav-item nav-sub" href="#s1-ops">Operator Precedence</a>
+  <a class="nav-item nav-sub" href="#s1-cast">Type Casting</a>
+  <a class="nav-item nav-sub" href="#s1-mod">Modulus</a>
+  <div class="nav-divider"></div>
+  <a class="nav-item" href="#s2"><span class="nav-dot" style="background:#4ade80"></span>2. Variables &amp; Scope</a>
+  <a class="nav-item nav-sub" href="#s2-decl">Declaration &amp; Types</a>
+  <a class="nav-item nav-sub" href="#s2-scope">Global vs Local</a>
+  <a class="nav-item nav-sub" href="#s2-shadow">Shadowing</a>
+  <a class="nav-item nav-sub" href="#s2-anim">Animation Pattern</a>
+  <div class="nav-divider"></div>
+  <a class="nav-item" href="#s3"><span class="nav-dot" style="background:#fbbf24"></span>3. Conditionals</a>
+  <a class="nav-item nav-sub" href="#s3-bool">Boolean Logic</a>
+  <a class="nav-item nav-sub" href="#s3-if">if / else chains</a>
+  <a class="nav-item nav-sub" href="#s3-pong">Pong Example</a>
+  <div class="nav-divider"></div>
+  <a class="nav-item" href="#s4"><span class="nav-dot" style="background:#f472b6"></span>4. Loops</a>
+  <a class="nav-item nav-sub" href="#s4-while">while loops</a>
+  <a class="nav-item nav-sub" href="#s4-for">for loops</a>
+  <a class="nav-item nav-sub" href="#s4-nested">Nested loops</a>
+  <a class="nav-item nav-sub" href="#s4-draw">Drawing patterns</a>
+  <div class="nav-divider"></div>
+  <a class="nav-item" href="#s5"><span class="nav-dot" style="background:#2dd4bf"></span>5. Functions</a>
+  <a class="nav-item nav-sub" href="#s5-anatomy">Anatomy</a>
+  <a class="nav-item nav-sub" href="#s5-flow">Control flow</a>
+  <a class="nav-item nav-sub" href="#s5-return">Return types</a>
+  <a class="nav-item nav-sub" href="#s5-scope">Scope &amp; params</a>
+  <div class="nav-divider"></div>
+  <a class="nav-item" href="#s6"><span class="nav-dot" style="background:#a78bfa"></span>6. Objects &amp; Classes</a>
+  <a class="nav-item nav-sub" href="#s6-class">Class structure</a>
+  <a class="nav-item nav-sub" href="#s6-use">Using objects</a>
+  <a class="nav-item nav-sub" href="#s6-design">Design principles</a>
+  <div class="nav-divider"></div>
+  <a class="nav-item" href="#s7"><span class="nav-dot" style="background:#f87171"></span>7. Arrays</a>
+  <a class="nav-item nav-sub" href="#s7-create">Creating arrays</a>
+  <a class="nav-item nav-sub" href="#s7-ref">Reference behaviour</a>
+  <a class="nav-item nav-sub" href="#s7-algo">Algorithms</a>
+  <a class="nav-item nav-sub" href="#s7-obj">Arrays of objects</a>
+  <div class="nav-divider"></div>
+  <a class="nav-item" href="#s8"><span class="nav-dot" style="background:#60a5fa"></span>8. 2D Arrays</a>
+  <a class="nav-item nav-sub" href="#s8-valref">Value vs Reference</a>
+  <a class="nav-item nav-sub" href="#s8-2d">2D syntax</a>
+  <div class="nav-divider"></div>
+  <a class="nav-item" href="#s9"><span class="nav-dot" style="background:#fb923c"></span>9. Exam Checklist</a>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<div class="hero">
+  <div class="hero-tag">Processing / Java · All Weeks</div>
+  <h1>Complete Programming<br>Study Notes</h1>
+  <p>Every concept from all lectures — expressions, variables, conditionals, loops, functions, OOP, arrays, 2D arrays, value vs reference. Fully detailed with examples, traces, and exam warnings.</p>
+  <div class="topic-pills">
+    <span class="pill" style="color:var(--indigo2);border-color:var(--indigo-bg);background:var(--indigo-bg)">Data Types</span>
+    <span class="pill" style="color:var(--green2);border-color:var(--green-bg);background:var(--green-bg)">Variables</span>
+    <span class="pill" style="color:var(--amber2);border-color:var(--amber-bg);background:var(--amber-bg)">Conditionals</span>
+    <span class="pill" style="color:var(--pink2);border-color:var(--pink-bg);background:var(--pink-bg)">Loops</span>
+    <span class="pill" style="color:var(--teal2);border-color:var(--teal-bg);background:var(--teal-bg)">Functions</span>
+    <span class="pill" style="color:var(--purple2);border-color:var(--purple-bg);background:var(--purple-bg)">OOP</span>
+    <span class="pill" style="color:var(--red2);border-color:var(--red-bg);background:var(--red-bg)">Arrays</span>
+    <span class="pill" style="color:var(--blue2);border-color:var(--blue-bg);background:var(--blue-bg)">2D Arrays</span>
+  </div>
+</div>
+
+<!-- ===================== SECTION 1 ===================== -->
+<section id="s1" class="s1">
+  <div class="sec-header">
+    <span class="sec-num">01</span>
+    <h2 class="sec-title">Data Types &amp; Expressions</h2>
+    <span class="sec-badge" style="background:var(--indigo-bg);color:var(--indigo2)">Week 1–2</span>
+  </div>
+
+  <p>Every value in Processing has a <strong>type</strong> that determines what operations are valid and what results look like. Types are declared explicitly — this is a <em>statically typed</em> language.</p>
+
+  <h3 id="s1-types">The Four Core Types</h3>
+  <div class="grid4">
+    <div class="card"><div class="card-title" style="color:var(--indigo2)">int</div><p style="font-size:0.82rem">Whole numbers. No decimal. Division truncates. Range: −2³¹ to 2³¹−1.</p><code>int x = 42;</code></div>
+    <div class="card"><div class="card-title" style="color:var(--teal2)">float</div><p style="font-size:0.82rem">Decimal numbers. 32-bit. Needed for positions, speeds, fractions.</p><code>float y = 3.14;</code></div>
+    <div class="card"><div class="card-title" style="color:var(--green2)">boolean</div><p style="font-size:0.82rem">Only <code>true</code> or <code>false</code>. Used in conditions, flags.</p><code>boolean on = true;</code></div>
+    <div class="card"><div class="card-title" style="color:var(--amber2)">String</div><p style="font-size:0.82rem">Text. Double quotes. Capital S — it's actually an object.</p><code>String s = "hi";</code></div>
+  </div>
+
+  <h3 id="s1-ops">Integer vs Float Arithmetic — The #1 Exam Trap</h3>
+  <p>When <strong>both</strong> operands are <code>int</code>, the result is <code>int</code> — the decimal part is <strong>chopped off entirely</strong> (not rounded).</p>
+  <pre><span class="cm">// INTEGER division — result is int, decimal truncated</span>
+<span class="num">3</span> <span class="op">/</span> <span class="num">5</span>    <span class="cm">// = 0  (not 0.6!)</span>
+<span class="num">7</span> <span class="op">/</span> <span class="num">2</span>    <span class="cm">// = 3  (not 3.5!)</span>
+<span class="num">10</span> <span class="op">/</span> <span class="num">3</span>   <span class="cm">// = 3  (not 3.333)</span>
+
+<span class="cm">// FLOAT division — one float operand is enough</span>
+<span class="num">3.0</span> <span class="op">/</span> <span class="num">5</span>   <span class="cm">// = 0.6  ✓</span>
+<span class="num">3</span> <span class="op">/</span> <span class="num">5.0</span>   <span class="cm">// = 0.6  ✓</span>
+<span class="num">3.0</span> <span class="op">/</span> <span class="num">5.0</span> <span class="cm">// = 0.6  ✓</span></pre>
+  <div class="exam">⚠️ Exam: <code>width / 2</code> where width=600 → <strong>300</strong> (fine). But <code>1 / 2</code> → <strong>0</strong>, not 0.5. Use <code>1.0 / 2</code> or cast first.</div>
+
+  <h3>Operator Precedence — Order of Operations</h3>
+  <p>Processing follows the same rules as maths. Memorise this order:</p>
+  <div class="flow">
+    <div class="fbox" style="border-color:var(--indigo);color:var(--indigo2)">( ) parentheses</div>
+    <span class="farrow">→ first</span>
+    <div class="fbox">* / %</div>
+    <span class="farrow">→ then</span>
+    <div class="fbox">+ -</div>
+    <span class="farrow">→ then left→right if same level</span>
+  </div>
+  <pre><span class="num">3</span> <span class="op">+</span> <span class="num">4</span> <span class="op">*</span> <span class="num">2</span>       <span class="cm">// = 11  (* before +)</span>
+(<span class="num">3</span> <span class="op">+</span> <span class="num">4</span>) <span class="op">*</span> <span class="num">2</span>     <span class="cm">// = 14  (parens first)</span>
+<span class="num">10</span> <span class="op">-</span> <span class="num">4</span> <span class="op">+</span> <span class="num">2</span>      <span class="cm">// = 8   (left to right, same level)</span>
+<span class="num">10</span> <span class="op">/</span> <span class="num">2</span> <span class="op">*</span> <span class="num">5</span>      <span class="cm">// = 25  (/ then *, left to right)</span></pre>
+
+  <h3 id="s1-cast">Type Casting</h3>
+  <p>Explicitly convert a value from one type to another. Use <code>int()</code> to truncate a float to whole number, or <code>float()</code> to make an integer a decimal.</p>
+  <pre><span class="kw">int</span> a = <span class="fn">int</span>(<span class="num">3.9</span>);      <span class="cm">// a = 3  (NOT 4 — truncates, never rounds!)</span>
+<span class="kw">int</span> b = <span class="fn">int</span>(<span class="num">3.1</span>);      <span class="cm">// b = 3</span>
+<span class="kw">int</span> c = <span class="fn">int</span>(-<span class="num">2.9</span>);     <span class="cm">// c = -2  (toward zero)</span>
+<span class="kw">float</span> d = <span class="fn">float</span>(<span class="num">5</span>);   <span class="cm">// d = 5.0</span>
+
+<span class="cm">// Force float result from int variables:</span>
+<span class="kw">int</span> total = <span class="num">7</span>;
+<span class="kw">int</span> count = <span class="num">2</span>;
+<span class="kw">float</span> avg = <span class="fn">float</span>(total) <span class="op">/</span> count;  <span class="cm">// = 3.5</span></pre>
+  <div class="exam">⚠️ <code>int(3.9)</code> = <strong>3</strong> not 4. Casting truncates toward zero, it never rounds.</div>
+
+  <h3 id="s1-mod">Modulus Operator % — Remainder After Division</h3>
+  <p>Returns the <strong>remainder</strong> when dividing. Key concept for wrapping objects around the screen, checking even/odd, creating repeating cycles.</p>
+  <pre><span class="num">7</span> <span class="op">%</span> <span class="num">3</span>   <span class="cm">// = 1    because 7 = 2×3 + remainder 1</span>
+<span class="num">10</span> <span class="op">%</span> <span class="num">5</span>  <span class="cm">// = 0    exactly divisible</span>
+<span class="num">4</span> <span class="op">%</span> <span class="num">6</span>   <span class="cm">// = 4    4 is less than 6, so 4÷6=0 rem 4</span>
+<span class="num">13</span> <span class="op">%</span> <span class="num">4</span>  <span class="cm">// = 1    13 = 3×4 + 1</span>
+
+<span class="cm">// Check even: any even number % 2 == 0</span>
+<span class="kw">if</span> (n <span class="op">%</span> <span class="num">2</span> <span class="op">==</span> <span class="num">0</span>) { <span class="cm">/* n is even */</span> }
+
+<span class="cm">// Wrap a ball horizontally — stays between 0 and width-1</span>
+circleX = (circleX + speed) <span class="op">%</span> width;
+
+<span class="cm">// Reset ball to top when it leaves the bottom</span>
+circleY = circleY <span class="op">%</span> height;</pre>
+  <div class="tip">💡 Think of % as: "divide and throw away the whole part, keep only the leftover."</div>
+</section>
+
+<!-- ===================== SECTION 2 ===================== -->
+<section id="s2" class="s2">
+  <div class="sec-header">
+    <span class="sec-num">02</span>
+    <h2 class="sec-title">Variables &amp; Scope</h2>
+    <span class="sec-badge" style="background:var(--green-bg);color:var(--green2)">Week 2–3</span>
+  </div>
+
+  <h3 id="s2-decl">Declaring Variables</h3>
+  <p>Every variable must be declared with its type before use. Declaration and initialisation can be combined or separate.</p>
+  <pre><span class="cm">// Syntax: dataType variableName = value;</span>
+<span class="kw">int</span> score = <span class="num">0</span>;
+<span class="kw">float</span> speed = <span class="num">2.5</span>;
+<span class="kw">boolean</span> isAlive = <span class="kw">true</span>;
+<span class="kw">String</span> name = <span class="str">"Alice"</span>;
+
+<span class="cm">// Declaration and instantiation can be separate:</span>
+<span class="kw">int</span> circleSize;          <span class="cm">// declared (exists, undefined)</span>
+circleSize = <span class="num">100</span>;        <span class="cm">// instantiated (given a value)</span>
+
+<span class="cm">// Assignment operator = always replaces the old value:</span>
+score = <span class="num">0</span>;
+score = <span class="num">5</span>;    <span class="cm">// score is now 5, not 0+5</span></pre>
+
+  <h4>Naming Convention — camelCase</h4>
+  <p>First word lowercase, subsequent words capitalised. No spaces. Can contain letters and numbers but cannot <em>start</em> with a number.</p>
+  <pre><span class="cm">// ✅ Good names</span>
+<span class="kw">int</span> fishXPosition;
+<span class="kw">float</span> numberOfBananas;
+<span class="kw">boolean</span> hasCollided;
+
+<span class="cm">// ❌ Bad names</span>
+<span class="kw">int</span> <span class="num">1</span>score;        <span class="cm">// starts with number</span>
+<span class="kw">float</span> my speed;    <span class="cm">// has a space</span></pre>
+
+  <h3>Shorthand Operators</h3>
+  <table>
+    <tr><th>Shorthand</th><th>Full form</th><th>Meaning</th><th>Example</th></tr>
+    <tr><td><code>x += n</code></td><td><code>x = x + n</code></td><td>Add n to x</td><td><code>score += 10</code></td></tr>
+    <tr><td><code>x -= n</code></td><td><code>x = x - n</code></td><td>Subtract n from x</td><td><code>lives -= 1</code></td></tr>
+    <tr><td><code>x *= n</code></td><td><code>x = x * n</code></td><td>Multiply x by n</td><td><code>speed *= 1.1</code></td></tr>
+    <tr><td><code>x /= n</code></td><td><code>x = x / n</code></td><td>Divide x by n</td><td><code>size /= 2</code></td></tr>
+    <tr><td><code>x++</code></td><td><code>x = x + 1</code></td><td>Increment by 1</td><td><code>i++</code></td></tr>
+    <tr><td><code>x--</code></td><td><code>x = x - 1</code></td><td>Decrement by 1</td><td><code>lives--</code></td></tr>
+  </table>
+
+  <h3 id="s2-scope">Variable Scope — Global vs Local</h3>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title" style="color:var(--green2)">Global Variables</div>
+      <ul>
+        <li>Declared <strong>outside</strong> all functions, at the top of the file</li>
+        <li>Accessible from <strong>anywhere</strong> in the program</li>
+        <li>Keep their value between function calls</li>
+        <li>Essential when values must persist across <code>setup()</code> and <code>draw()</code> frames</li>
+      </ul>
+      <pre style="font-size:0.78rem"><span class="kw">int</span> score = <span class="num">0</span>;        <span class="cm">// global</span>
+
+<span class="kw">void</span> <span class="fn">draw</span>() {
+  score++;            <span class="cm">// ok to use here</span>
+}
+<span class="kw">void</span> <span class="fn">keyPressed</span>() {
+  score += <span class="num">10</span>;       <span class="cm">// and here</span>
+}</pre>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--amber2)">Local Variables</div>
+      <ul>
+        <li>Declared <strong>inside</strong> a function's <code>{}</code> braces</li>
+        <li>Only accessible <strong>within that function</strong></li>
+        <li><strong>Destroyed</strong> when the function ends — value is lost</li>
+        <li>Reset to initial value every time the function runs</li>
+      </ul>
+      <pre style="font-size:0.78rem"><span class="kw">void</span> <span class="fn">draw</span>() {
+  <span class="kw">int</span> temp = <span class="num">0</span>;   <span class="cm">// local</span>
+  temp++;
+  <span class="cm">// temp dies here, resets next frame</span>
+}
+<span class="cm">// temp does NOT exist out here</span></pre>
+    </div>
+  </div>
+
+  <h3 id="s2-shadow">Variable Shadowing — A Common Trap</h3>
+  <p>When a local variable has the <strong>same name</strong> as a global one, the local version takes priority within its scope — it "shadows" the global. The global is NOT changed.</p>
+  <pre><span class="kw">int</span> a = <span class="num">5</span>;   <span class="cm">// global</span>
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">println</span>(a);       <span class="cm">// → 5   (reads global 'a')</span>
+  <span class="kw">int</span> a = <span class="num">10</span>;     <span class="cm">// new LOCAL 'a' — shadows global</span>
+  <span class="fn">println</span>(a);       <span class="cm">// → 10  (reads local 'a')</span>
+}                   <span class="cm">// local 'a' destroyed here</span>
+
+<span class="kw">void</span> <span class="fn">draw</span>() {
+  <span class="fn">println</span>(a);       <span class="cm">// → 5   (back to global — local is gone)</span>
+  <span class="kw">int</span> a = <span class="num">15</span>;     <span class="cm">// another local 'a' for draw()</span>
+  <span class="fn">println</span>(a);       <span class="cm">// → 15</span>
+}</pre>
+  <div class="exam">⚠️ Exam: Shadowing does NOT modify the global variable. After <code>setup()</code> ends, the global <code>a</code> is still 5.</div>
+
+  <h3>Order Matters — setup() and width/height</h3>
+  <p>Built-in variables <code>width</code> and <code>height</code> are set by <code>size()</code>. If you try to use them to initialise global variables <em>before</em> <code>size()</code> runs, they'll be the default value of 100.</p>
+  <pre><span class="cm">// ❌ WRONG — centreX gets 100/2=50, not 300</span>
+<span class="kw">int</span> centreX = width <span class="op">/</span> <span class="num">2</span>;  <span class="cm">// width is 100 here!</span>
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">size</span>(<span class="num">600</span>, <span class="num">400</span>);  <span class="cm">// now width becomes 600</span>
+}
+
+<span class="cm">// ✅ CORRECT — declare globally, assign after size()</span>
+<span class="kw">int</span> centreX;
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">size</span>(<span class="num">600</span>, <span class="num">400</span>);
+  centreX = width <span class="op">/</span> <span class="num">2</span>;  <span class="cm">// = 300 ✓</span>
+}</pre>
+
+  <h3 id="s2-anim">Animation Pattern — Moving Objects</h3>
+  <p>The <code>draw()</code> function runs ~60 times per second. Update a variable each frame to create motion. Call <code>background()</code> each frame to clear the previous drawing.</p>
+  <pre><span class="kw">float</span> circleY = <span class="num">0</span>;
+<span class="kw">float</span> velocity = <span class="num">0</span>;
+
+<span class="kw">void</span> <span class="fn">setup</span>() { <span class="fn">size</span>(<span class="num">400</span>, <span class="num">400</span>); }
+
+<span class="kw">void</span> <span class="fn">draw</span>() {
+  <span class="fn">background</span>(<span class="num">0</span>);            <span class="cm">// clear screen each frame</span>
+  velocity += <span class="num">0.1</span>;          <span class="cm">// accelerate (gravity)</span>
+  circleY += velocity;        <span class="cm">// position changes by velocity</span>
+  circleY = circleY <span class="op">%</span> height; <span class="cm">// wrap to top when off screen</span>
+  <span class="fn">ellipse</span>(<span class="num">200</span>, circleY, <span class="num">40</span>, <span class="num">40</span>);
+}
+
+<span class="kw">void</span> <span class="fn">mousePressed</span>() {  <span class="cm">// reset on click</span>
+  circleY = <span class="num">0</span>;
+  velocity = <span class="num">0</span>;
+}</pre>
+
+  <h3>Built-in Variables</h3>
+  <table>
+    <tr><th>Variable</th><th>Type</th><th>What it holds</th><th>Set when?</th></tr>
+    <tr><td><code>width</code></td><td>int</td><td>Canvas width in pixels</td><td>After <code>size()</code> call</td></tr>
+    <tr><td><code>height</code></td><td>int</td><td>Canvas height in pixels</td><td>After <code>size()</code> call</td></tr>
+    <tr><td><code>mouseX</code></td><td>int</td><td>Current mouse X coordinate</td><td>Updated every frame</td></tr>
+    <tr><td><code>mouseY</code></td><td>int</td><td>Current mouse Y coordinate</td><td>Updated every frame</td></tr>
+    <tr><td><code>key</code></td><td>char</td><td>Most recently pressed key</td><td>Set in <code>keyPressed()</code></td></tr>
+    <tr><td><code>frameCount</code></td><td>int</td><td>Number of frames drawn so far</td><td>Auto-increments</td></tr>
+  </table>
+</section>
+
+<!-- ===================== SECTION 3 ===================== -->
+<section id="s3" class="s3">
+  <div class="sec-header">
+    <span class="sec-num">03</span>
+    <h2 class="sec-title">Conditionals &amp; Booleans</h2>
+    <span class="sec-badge" style="background:var(--amber-bg);color:var(--amber2)">Week 3–4</span>
+  </div>
+
+  <h3 id="s3-bool">Comparison Operators — Return Booleans</h3>
+  <table>
+    <tr><th>Operator</th><th>Meaning</th><th>True example</th><th>False example</th></tr>
+    <tr><td><code>==</code></td><td>equal to</td><td><code>5 == 5</code></td><td><code>5 == 6</code></td></tr>
+    <tr><td><code>!=</code></td><td>not equal to</td><td><code>5 != 6</code></td><td><code>5 != 5</code></td></tr>
+    <tr><td><code>&gt;</code></td><td>greater than</td><td><code>6 &gt; 5</code></td><td><code>5 &gt; 6</code></td></tr>
+    <tr><td><code>&lt;</code></td><td>less than</td><td><code>4 &lt; 5</code></td><td><code>6 &lt; 5</code></td></tr>
+    <tr><td><code>&gt;=</code></td><td>greater than or equal</td><td><code>5 &gt;= 5</code></td><td><code>4 &gt;= 5</code></td></tr>
+    <tr><td><code>&lt;=</code></td><td>less than or equal</td><td><code>5 &lt;= 5</code></td><td><code>6 &lt;= 5</code></td></tr>
+  </table>
+  <div class="exam">⚠️ Never use <code>=</code> (assignment) where you mean <code>==</code> (comparison). <code>if (x = 5)</code> is an error.</div>
+
+  <h3>Logical Operators — Combine Booleans</h3>
+  <div class="grid3">
+    <div class="card">
+      <div class="card-title" style="color:var(--indigo2)">&amp;&amp; — AND</div>
+      <p style="font-size:0.82rem">True only if <strong>both</strong> sides are true.</p>
+      <table style="margin:0;font-size:0.78rem">
+        <tr><th>A</th><th>B</th><th>A &amp;&amp; B</th></tr>
+        <tr><td>true</td><td>true</td><td style="color:var(--green2)">true</td></tr>
+        <tr><td>true</td><td>false</td><td style="color:var(--red2)">false</td></tr>
+        <tr><td>false</td><td>true</td><td style="color:var(--red2)">false</td></tr>
+        <tr><td>false</td><td>false</td><td style="color:var(--red2)">false</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--teal2)">|| — OR</div>
+      <p style="font-size:0.82rem">True if <strong>at least one</strong> side is true.</p>
+      <table style="margin:0;font-size:0.78rem">
+        <tr><th>A</th><th>B</th><th>A || B</th></tr>
+        <tr><td>true</td><td>true</td><td style="color:var(--green2)">true</td></tr>
+        <tr><td>true</td><td>false</td><td style="color:var(--green2)">true</td></tr>
+        <tr><td>false</td><td>true</td><td style="color:var(--green2)">true</td></tr>
+        <tr><td>false</td><td>false</td><td style="color:var(--red2)">false</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--pink2)">! — NOT</div>
+      <p style="font-size:0.82rem">Flips the boolean value.</p>
+      <table style="margin:0;font-size:0.78rem">
+        <tr><th>A</th><th>!A</th></tr>
+        <tr><td>true</td><td style="color:var(--red2)">false</td></tr>
+        <tr><td>false</td><td style="color:var(--green2)">true</td></tr>
+      </table>
+      <p style="font-size:0.82rem;margin-top:0.5rem">e.g. <code>!isGameOver</code> means "game is still running"</p>
+    </div>
+  </div>
+  <div class="tip">💡 Use parentheses to make logic clear: <code>(hasClass || hasEvent) &amp;&amp; hasCash</code> vs <code>hasClass || (hasEvent &amp;&amp; hasCash)</code> — different meanings!</div>
+
+  <h3 id="s3-if">if / else if / else — The Full Structure</h3>
+  <pre><span class="cm">// Simple if — runs block only if condition true</span>
+<span class="kw">if</span> (condition) {
+  <span class="cm">// code runs if true; SKIPPED if false</span>
+}
+<span class="cm">// code here always runs</span>
+
+<span class="cm">// if-else — exactly ONE block always runs</span>
+<span class="kw">if</span> (condition) {
+  <span class="cm">// runs if true</span>
+} <span class="kw">else</span> {
+  <span class="cm">// runs if false</span>
+}
+
+<span class="cm">// if-else if-else — checks in order, runs FIRST true, then exits</span>
+<span class="kw">if</span> (condition1) {
+  <span class="cm">// runs ONLY if condition1 is true</span>
+} <span class="kw">else if</span> (condition2) {
+  <span class="cm">// runs ONLY if condition1 false AND condition2 true</span>
+} <span class="kw">else if</span> (condition3) {
+  <span class="cm">// runs ONLY if c1 and c2 false AND c3 true</span>
+} <span class="kw">else</span> {
+  <span class="cm">// runs if ALL conditions above are false</span>
+}</pre>
+
+  <h4>Grading System Example — Traced</h4>
+  <pre><span class="kw">float</span> studentGrade = <span class="num">74</span>;
+<span class="kw">String</span> gradeLetter;
+
+<span class="kw">if</span> (studentGrade <span class="op">&lt;</span> <span class="num">50</span>) {           <span class="cm">// 74 < 50? NO → skip</span>
+  gradeLetter = <span class="str">"Fail"</span>;
+} <span class="kw">else if</span> (studentGrade <span class="op">&lt;</span> <span class="num">65</span>) {  <span class="cm">// 74 < 65? NO → skip</span>
+  gradeLetter = <span class="str">"Pass"</span>;
+} <span class="kw">else if</span> (studentGrade <span class="op">&lt;</span> <span class="num">75</span>) {  <span class="cm">// 74 < 75? YES → runs!</span>
+  gradeLetter = <span class="str">"Credit"</span>;          <span class="cm">// ← this executes</span>
+} <span class="kw">else if</span> (studentGrade <span class="op">&lt;</span> <span class="num">85</span>) {  <span class="cm">// SKIPPED (already matched above)</span>
+  gradeLetter = <span class="str">"Distinction"</span>;
+} <span class="kw">else</span> {                           <span class="cm">// SKIPPED</span>
+  gradeLetter = <span class="str">"High Distinction"</span>;
+}
+<span class="cm">// gradeLetter = "Credit"</span></pre>
+  <div class="exam">⚠️ Exam: if you used separate <code>if</code> statements (not <code>else if</code>), ALL conditions would be checked and grade could be reassigned multiple times — wrong! <code>else if</code> ensures only one runs.</div>
+
+  <h3 id="s3-pong">Pong Boundary Detection — Practical Example</h3>
+  <pre><span class="cm">// Ball bouncing off left and right walls</span>
+<span class="kw">if</span> (ballX <span class="op">-</span> ballRadius <span class="op">&lt;</span> <span class="num">0</span>) {          <span class="cm">// hit left wall</span>
+  ballXVelocity = ballXVelocity <span class="op">*</span> -<span class="num">1</span>; <span class="cm">// reverse direction</span>
+}
+<span class="kw">if</span> (ballX <span class="op">+</span> ballRadius <span class="op">&gt;</span> width) {    <span class="cm">// hit right wall</span>
+  ballXVelocity <span class="op">*=</span> -<span class="num">1</span>;               <span class="cm">// same thing, shorthand</span>
+}
+
+<span class="cm">// Paddle collision (multiple conditions with &&)</span>
+<span class="kw">if</span> (ballY <span class="op">+</span> ballRadius <span class="op">&gt;</span> height <span class="op">-</span> paddleHeight
+    <span class="op">&amp;&amp;</span> ballX <span class="op">-</span> ballRadius <span class="op">&gt;</span> paddleX
+    <span class="op">&amp;&amp;</span> ballX <span class="op">+</span> ballRadius <span class="op">&lt;</span> paddleX <span class="op">+</span> paddleSize) {
+  ballYVelocity <span class="op">*=</span> -<span class="num">1</span>;  <span class="cm">// bounce up</span>
+  score++;               <span class="cm">// increase score</span>
+}
+
+<span class="cm">// Game state machine</span>
+<span class="kw">if</span> (gameState <span class="op">==</span> <span class="num">0</span>) { <span class="fn">drawStartScreen</span>(); }
+<span class="kw">else if</span> (gameState <span class="op">==</span> <span class="num">1</span>) { <span class="fn">runGameplay</span>(); }
+<span class="kw">else if</span> (gameState <span class="op">==</span> <span class="num">2</span>) { <span class="fn">drawGameOver</span>(); }</pre>
+</section>
+
+<!-- ===================== SECTION 4 ===================== -->
+<section id="s4" class="s4">
+  <div class="sec-header">
+    <span class="sec-num">04</span>
+    <h2 class="sec-title">Loops</h2>
+    <span class="sec-badge" style="background:var(--pink-bg);color:var(--pink2)">Week 4–5</span>
+  </div>
+
+  <p>Loops execute a block of code repeatedly. The key difference from an <code>if</code>: an <code>if</code> checks once and moves on; a loop checks again after each run until the condition is false.</p>
+
+  <h3 id="s4-while">while Loop — Condition Checked Before Each Iteration</h3>
+  <pre><span class="cm">// Structure</span>
+<span class="cm">// (initialise control variable before loop)</span>
+<span class="kw">int</span> i = <span class="num">0</span>;
+<span class="kw">while</span> (i <span class="op">&lt;</span> <span class="num">5</span>) {           <span class="cm">// 1. check condition</span>
+  <span class="fn">println</span>(i);              <span class="cm">// 2. run body</span>
+  i++;                     <span class="cm">// 3. update → back to 1</span>
+}
+<span class="cm">// i is now 5, loop ended</span></pre>
+
+  <h4>Tracing a while loop — Sum 1 to 5</h4>
+  <div class="trace">
+    <div class="trace-row"><span class="trace-label">Before loop</span><span class="trace-val">total=0, current=1</span></div>
+    <div class="trace-row"><span class="trace-label">Iteration 1</span><span class="trace-val">1≤5? YES → total=0+1=1, current=2</span></div>
+    <div class="trace-row"><span class="trace-label">Iteration 2</span><span class="trace-val">2≤5? YES → total=1+2=3, current=3</span></div>
+    <div class="trace-row"><span class="trace-label">Iteration 3</span><span class="trace-val">3≤5? YES → total=3+3=6, current=4</span></div>
+    <div class="trace-row"><span class="trace-label">Iteration 4</span><span class="trace-val">4≤5? YES → total=6+4=10, current=5</span></div>
+    <div class="trace-row"><span class="trace-label">Iteration 5</span><span class="trace-val">5≤5? YES → total=10+5=15, current=6</span></div>
+    <div class="trace-row"><span class="trace-label">Check again</span><span class="trace-val">6≤5? NO → exit loop. total = 15 ✓</span></div>
+  </div>
+
+  <h4>Practical while — Roll Until Six</h4>
+  <pre><span class="kw">boolean</span> rolledSix = <span class="kw">false</span>;
+<span class="kw">while</span> (!rolledSix) {                     <span class="cm">// while we haven't rolled 6</span>
+  <span class="kw">int</span> roll = <span class="kw">int</span>(<span class="fn">random</span>(<span class="num">1</span>, <span class="num">7</span>));        <span class="cm">// random int 1–6</span>
+  <span class="fn">println</span>(<span class="str">"Rolled: "</span> <span class="op">+</span> roll);
+  <span class="kw">if</span> (roll <span class="op">==</span> <span class="num">6</span>) {
+    rolledSix = <span class="kw">true</span>;                   <span class="cm">// update control variable!</span>
+  }
+}
+<span class="fn">println</span>(<span class="str">"Got a six!"</span>);</pre>
+  <div class="warn">⚠️ Infinite loop: if you NEVER update the control variable (or never hit the exit condition), the program freezes. Processing will crash.</div>
+
+  <h3 id="s4-for">for Loop — All Three Parts in the Header</h3>
+  <pre><span class="cm">// for (initialise; condition; update)</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i <span class="op">&lt;</span> <span class="num">10</span>; i++) {
+  <span class="fn">println</span>(i);
+}</pre>
+
+  <h4>Execution Order — Must Memorise This</h4>
+  <div class="flow" style="flex-direction:column;align-items:flex-start;gap:0.35rem">
+    <div style="display:flex;align-items:center;gap:0.75rem"><span class="tag" style="background:var(--indigo-bg);color:var(--indigo2);border-color:var(--indigo)">Step 1</span><span style="font-size:0.88rem"><strong>Initialise</strong> — runs ONCE: <code>int i = 0</code></span></div>
+    <div style="display:flex;align-items:center;gap:0.75rem"><span class="tag" style="background:var(--green-bg);color:var(--green2);border-color:var(--green)">Step 2</span><span style="font-size:0.88rem"><strong>Check condition</strong> — <code>i &lt; 10</code> — if false, EXIT</span></div>
+    <div style="display:flex;align-items:center;gap:0.75rem"><span class="tag" style="background:var(--amber-bg);color:var(--amber2);border-color:var(--amber)">Step 3</span><span style="font-size:0.88rem"><strong>Execute body</strong> — code inside <code>{}</code></span></div>
+    <div style="display:flex;align-items:center;gap:0.75rem"><span class="tag" style="background:var(--pink-bg);color:var(--pink2);border-color:var(--pink)">Step 4</span><span style="font-size:0.88rem"><strong>Update</strong> — <code>i++</code> — then go back to Step 2</span></div>
+  </div>
+  <div class="tip">💡 The update <code>i++</code> happens AFTER the body, BEFORE the next condition check. Code after the update re-checks the condition immediately.</div>
+
+  <h4>for vs while — They're Equivalent</h4>
+  <div class="grid2">
+    <pre style="margin:0"><span class="cm">// while version</span>
+<span class="kw">int</span> i = <span class="num">0</span>;
+<span class="kw">while</span> (i <span class="op">&lt;</span> <span class="num">10</span>) {
+  <span class="fn">println</span>(i);
+  i++;
+}</pre>
+    <pre style="margin:0"><span class="cm">// for version (same thing)</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i <span class="op">&lt;</span> <span class="num">10</span>; i++) {
+  <span class="fn">println</span>(i);
+}</pre>
+  </div>
+
+  <h4>Counting Down / Stepping by More</h4>
+  <pre><span class="cm">// Count down from 10 to 1</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">10</span>; i <span class="op">&gt;</span> <span class="num">0</span>; i--) {
+  <span class="fn">println</span>(i);
+}
+
+<span class="cm">// Step by 50 (e.g. drawing grid lines)</span>
+<span class="kw">for</span> (<span class="kw">int</span> x = <span class="num">0</span>; x <span class="op">&lt;</span> width; x += <span class="num">50</span>) {
+  <span class="fn">line</span>(x, <span class="num">0</span>, x, height);
+}
+
+<span class="cm">// Sum only even numbers 0–100</span>
+<span class="kw">int</span> total = <span class="num">0</span>;
+<span class="kw">for</span> (<span class="kw">int</span> n = <span class="num">0</span>; n <span class="op">&lt;=</span> <span class="num">100</span>; n++) {
+  <span class="kw">if</span> (n <span class="op">%</span> <span class="num">2</span> <span class="op">==</span> <span class="num">0</span>) {   <span class="cm">// only even</span>
+    total += n;
+  }
+}</pre>
+
+  <h3 id="s4-nested">Nested Loops — Loop Inside a Loop</h3>
+  <p>The outer loop runs once → the inner loop runs <em>completely</em> → the outer loop moves to its next iteration. Total iterations = outer × inner.</p>
+  <pre><span class="cm">// Star triangle pattern</span>
+<span class="kw">for</span> (<span class="kw">int</span> row = <span class="num">1</span>; row <span class="op">&lt;=</span> <span class="num">5</span>; row++) {     <span class="cm">// outer: controls rows</span>
+  <span class="kw">for</span> (<span class="kw">int</span> col = <span class="num">0</span>; col <span class="op">&lt;</span> row; col++) { <span class="cm">// inner: prints 'row' stars</span>
+    <span class="fn">print</span>(<span class="str">"*"</span>);
+  }
+  <span class="fn">println</span>();  <span class="cm">// new line after each row</span>
+}
+<span class="cm">// Output:
+// *
+// **
+// ***
+// ****
+// *****</span></pre>
+
+  <h4>Nested Loop Trace — Grid (2 rows × 3 cols)</h4>
+  <div class="trace">
+    <div class="trace-row"><span class="trace-label">i=0, j=0</span><span class="trace-val">draw circle at (50, 50)</span></div>
+    <div class="trace-row"><span class="trace-label">i=0, j=1</span><span class="trace-val">draw circle at (150, 50)</span></div>
+    <div class="trace-row"><span class="trace-label">i=0, j=2</span><span class="trace-val">draw circle at (250, 50) — inner loop done</span></div>
+    <div class="trace-row"><span class="trace-label">i=1, j=0</span><span class="trace-val">draw circle at (50, 150)</span></div>
+    <div class="trace-row"><span class="trace-label">i=1, j=1</span><span class="trace-val">draw circle at (150, 150)</span></div>
+    <div class="trace-row"><span class="trace-label">i=1, j=2</span><span class="trace-val">draw circle at (250, 150) — both loops done</span></div>
+  </div>
+  <div class="tip">💡 Row-first vs column-first: if Y is the outer loop → draws row by row. If X is outer → draws column by column. The result looks the same but the ORDER of drawing differs.</div>
+
+  <h3 id="s4-draw">Drawing Patterns with Loops</h3>
+  <pre><span class="cm">// Draw a full grid of coloured squares</span>
+<span class="kw">int</span> squareSize = <span class="num">20</span>;
+<span class="kw">for</span> (<span class="kw">int</span> y = <span class="num">0</span>; y <span class="op">&lt;</span> height; y += squareSize) {   <span class="cm">// rows</span>
+  <span class="kw">for</span> (<span class="kw">int</span> x = <span class="num">0</span>; x <span class="op">&lt;</span> width; x += squareSize) {  <span class="cm">// cols</span>
+    <span class="fn">fill</span>(<span class="fn">random</span>(<span class="num">255</span>), <span class="fn">random</span>(<span class="num">255</span>), <span class="fn">random</span>(<span class="num">255</span>));
+    <span class="fn">rect</span>(x, y, squareSize, squareSize);
+  }
+}
+
+<span class="cm">// Draw a row of squares with spacing</span>
+<span class="kw">int</span> size = <span class="num">50</span>, gap = <span class="num">10</span>;
+<span class="kw">for</span> (<span class="kw">int</span> x = <span class="num">0</span>; x <span class="op">&lt;=</span> width <span class="op">-</span> size; x += size <span class="op">+</span> gap) {
+  <span class="fn">rect</span>(x, <span class="num">50</span>, size, size);
+}
+
+<span class="cm">// Draw 4 wheels on a truck, evenly spaced</span>
+<span class="kw">int</span> numWheels = <span class="num">4</span>;
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i <span class="op">&lt;</span> numWheels; i++) {
+  <span class="kw">float</span> wheelX = truckX <span class="op">+</span> <span class="num">30</span> <span class="op">+</span> i <span class="op">*</span> <span class="num">70</span>;
+  <span class="fn">ellipse</span>(wheelX, truckY <span class="op">+</span> truckH, <span class="num">50</span>, <span class="num">50</span>);
+}</pre>
+
+  <h4>Constants — Values That Never Change</h4>
+  <pre><span class="kw">final int</span> WINDOW_WIDTH = <span class="num">800</span>;
+<span class="kw">final int</span> WINDOW_HEIGHT = <span class="num">600</span>;
+<span class="cm">// WINDOW_WIDTH = 900;  ← ERROR! Cannot reassign final</span></pre>
+  <p style="font-size:0.88rem">Constants use SCREAMING_SNAKE_CASE by convention and prevent accidental modification.</p>
+</section>
+
+<!-- ===================== SECTION 5 ===================== -->
+<section id="s5" class="s5">
+  <div class="sec-header">
+    <span class="sec-num">05</span>
+    <h2 class="sec-title">Functions</h2>
+    <span class="sec-badge" style="background:var(--teal-bg);color:var(--teal2)">Week 6–7</span>
+  </div>
+
+  <p>Functions are <strong>named, reusable blocks of code</strong>. They take inputs (parameters), do something, and optionally return a value. The key benefits: avoid repetition, organise logic, make code readable.</p>
+
+  <h3 id="s5-anatomy">Complete Function Anatomy</h3>
+  <pre><span class="cm">// returnType  functionName  (type param1, type param2)</span>
+   <span class="kw">int</span>         <span class="fn">add</span>          (<span class="kw">int</span>  a,    <span class="kw">int</span>  b    ) {
+  <span class="kw">return</span> a <span class="op">+</span> b;    <span class="cm">// must match return type</span>
+}
+
+<span class="cm">// void = no return value</span>
+<span class="kw">void</span> <span class="fn">drawFish</span>(<span class="kw">float</span> x, <span class="kw">float</span> y, <span class="kw">float</span> size) {
+  <span class="fn">ellipse</span>(x, y, size, size <span class="op">*</span> <span class="num">0.6</span>);                  <span class="cm">// body</span>
+  <span class="fn">triangle</span>(x<span class="op">-</span>size<span class="op">/</span><span class="num">2</span>, y, x<span class="op">-</span>size, y<span class="op">-</span><span class="num">20</span>, x<span class="op">-</span>size, y<span class="op">+</span><span class="num">20</span>); <span class="cm">// tail</span>
+}</pre>
+
+  <table>
+    <tr><th>Term</th><th>Definition</th><th>In example above</th></tr>
+    <tr><td>Return type</td><td>Data type sent back (<code>int</code>, <code>float</code>, <code>void</code>, etc.)</td><td><code>int</code></td></tr>
+    <tr><td>Function name</td><td>Identifier used to call it</td><td><code>add</code></td></tr>
+    <tr><td>Parameters</td><td>Input variables defined in the declaration</td><td><code>int a, int b</code></td></tr>
+    <tr><td>Arguments</td><td>Actual values passed at the call site</td><td><code>add(3, 4)</code> → 3 and 4 are args</td></tr>
+    <tr><td>Body</td><td>Code inside <code>{}</code> that runs</td><td><code>return a + b;</code></td></tr>
+    <tr><td>Return statement</td><td>Exits the function, sends value back</td><td><code>return a + b;</code></td></tr>
+    <tr><td>Local variable</td><td>Variable declared inside function body</td><td>Any var declared inside <code>{}</code></td></tr>
+  </table>
+
+  <h3 id="s5-flow">Control Flow — Tracing Function Calls</h3>
+  <p>When a function is called: execution jumps to the function, runs its body, then <strong>returns to exactly where it was called</strong>.</p>
+  <pre><span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">println</span>(<span class="str">"A"</span>);    <span class="cm">// 1. prints A</span>
+  <span class="fn">foo</span>(<span class="num">5</span>);          <span class="cm">// 2. jumps to foo, passes 5</span>
+  <span class="fn">println</span>(<span class="str">"D"</span>);    <span class="cm">// 5. prints D (after foo returns)</span>
+}
+
+<span class="kw">void</span> <span class="fn">foo</span>(<span class="kw">int</span> x) {
+  <span class="fn">println</span>(<span class="str">"B: "</span> <span class="op">+</span> x);  <span class="cm">// 3. prints B: 5</span>
+  <span class="fn">bar</span>();                 <span class="cm">// 4a. jumps to bar</span>
+  <span class="fn">println</span>(<span class="str">"C"</span>);          <span class="cm">// 4c. prints C after bar returns</span>
+}                          <span class="cm">// returns to setup()</span>
+
+<span class="kw">void</span> <span class="fn">bar</span>() {
+  <span class="fn">println</span>(<span class="str">"bar!"</span>);  <span class="cm">// 4b. prints bar!</span>
+}                      <span class="cm">// returns to foo()</span></pre>
+  <div class="output">A → B: 5 → bar! → C → D</div>
+
+  <h3 id="s5-return">Return Types — Every Path Must Return</h3>
+  <pre><span class="cm">// ❌ COMPILER ERROR — what if a <= b? No return!</span>
+<span class="kw">int</span> <span class="fn">higher</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) {
+  <span class="kw">if</span> (a <span class="op">&gt;</span> b) { <span class="kw">return</span> a; }
+  <span class="cm">// missing return when a <= b</span>
+}
+
+<span class="cm">// ✅ CORRECT — else guarantees a return</span>
+<span class="kw">int</span> <span class="fn">higher</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) {
+  <span class="kw">if</span> (a <span class="op">&gt;</span> b) { <span class="kw">return</span> a; }
+  <span class="kw">else</span>          { <span class="kw">return</span> b; }
+}
+
+<span class="cm">// ✅ ALSO CORRECT — return at end as fallback</span>
+<span class="kw">int</span> <span class="fn">higher</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) {
+  <span class="kw">if</span> (a <span class="op">&gt;</span> b) { <span class="kw">return</span> a; }
+  <span class="kw">return</span> b;  <span class="cm">// reached only if a <= b</span>
+}
+
+<span class="cm">// isEven — example for exam-style question</span>
+<span class="kw">boolean</span> <span class="fn">isEven</span>(<span class="kw">int</span> number) {
+  <span class="kw">if</span> (number <span class="op">%</span> <span class="num">2</span> <span class="op">==</span> <span class="num">0</span>) { <span class="kw">return</span> <span class="kw">true</span>; }
+  <span class="kw">else</span> { <span class="kw">return</span> <span class="kw">false</span>; }
+  <span class="cm">// or simply: return number % 2 == 0;</span>
+}</pre>
+  <div class="exam">⚠️ Exam: code AFTER a <code>return</code> in the same block is unreachable and never executes. Printing is NOT returning — <code>println(x)</code> does not count as returning <code>x</code>.</div>
+
+  <h3>Function Return Values Used in Expressions</h3>
+  <pre><span class="cm">// The call is REPLACED by the returned value</span>
+<span class="fn">println</span>(<span class="fn">higher</span>(<span class="num">5</span>, <span class="num">10</span>));      <span class="cm">// → println(10)</span>
+
+<span class="kw">int</span> result = <span class="fn">higher</span>(<span class="num">20</span>, <span class="num">15</span>);  <span class="cm">// result = 20</span>
+
+<span class="kw">float</span> y = <span class="fn">bar</span>(x <span class="op">+</span> <span class="num">3</span>) <span class="op">*</span> <span class="num">2</span>;     <span class="cm">// evaluate (x+3) first, pass to bar, multiply result by 2</span></pre>
+
+  <h3 id="s5-scope">Scope in Functions — Pass by Value</h3>
+  <p>Primitive types (int, float, boolean) are passed as <strong>copies</strong>. Changing the copy inside the function does NOT affect the original.</p>
+  <pre><span class="kw">int</span> globalA = <span class="num">5</span>;
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">println</span>(globalA);   <span class="cm">// 5</span>
+  <span class="fn">foo</span>(globalA);       <span class="cm">// passes VALUE 5</span>
+  <span class="fn">println</span>(globalA);   <span class="cm">// still 5 — unchanged!</span>
+}
+
+<span class="kw">void</span> <span class="fn">foo</span>(<span class="kw">int</span> localA) {    <span class="cm">// localA is a COPY of 5</span>
+  <span class="fn">println</span>(localA);        <span class="cm">// 5</span>
+  localA = <span class="num">99</span>;            <span class="cm">// changes COPY only</span>
+  <span class="fn">println</span>(localA);        <span class="cm">// 99</span>
+}                          <span class="cm">// copy destroyed, global unchanged</span></pre>
+  <div class="info">ℹ️ Arrays and objects are different — they're passed by reference and CAN be modified. See Section 7.</div>
+
+  <h3>Why Use Functions?</h3>
+  <ul>
+    <li><strong>Reusability:</strong> draw multiple fish with one <code>drawFish(x, y, size)</code> call instead of repeating all the drawing code</li>
+    <li><strong>Organisation:</strong> split a large <code>draw()</code> into <code>drawPaddle()</code>, <code>drawBall()</code>, <code>updateScore()</code></li>
+    <li><strong>Abstraction:</strong> name a complex action simply — <code>makeCoffee()</code> hides all the steps</li>
+    <li><strong>Easier debugging:</strong> test each function independently</li>
+  </ul>
+</section>
+
+<!-- ===================== SECTION 6 ===================== -->
+<section id="s6" class="s6">
+  <div class="sec-header">
+    <span class="sec-num">06</span>
+    <h2 class="sec-title">Objects &amp; Classes</h2>
+    <span class="sec-badge" style="background:var(--purple-bg);color:var(--purple2)">Week 7–8</span>
+  </div>
+
+  <p>Object-Oriented Programming bundles related <strong>data (attributes)</strong> and <strong>behaviour (methods)</strong> into a single unit called an <strong>object</strong>. A <strong>class</strong> is the blueprint; objects are instances of it.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title" style="color:var(--purple2)">Class = Blueprint / Template</div>
+      <p style="font-size:0.85rem">Defines <em>what</em> all objects of this type look like and can do. The class itself doesn't exist in memory — it's just a description.</p>
+      <p style="font-size:0.85rem">Example: the concept of "Dog" — it has legs, can bark, has a name.</p>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--teal2)">Object = Instance</div>
+      <p style="font-size:0.85rem">An actual thing created from the class blueprint using <code>new</code>. Has its own set of attribute values stored separately in memory.</p>
+      <p style="font-size:0.85rem">Example: "Fido", a specific Labrador aged 3, weight 30kg.</p>
+    </div>
+  </div>
+
+  <h3 id="s6-class">Complete Class Structure</h3>
+  <pre><span class="kw">class</span> Ship {
+
+  <span class="cm">// ---- ATTRIBUTES (object's state / data) ----</span>
+  <span class="kw">float</span> x, y;                <span class="cm">// position</span>
+  <span class="kw">float</span> dx, dy;              <span class="cm">// velocity</span>
+  <span class="kw">float</span> shipSize = <span class="num">50</span>;      <span class="cm">// can have default values</span>
+  <span class="kw">boolean</span> isSelected = <span class="kw">false</span>;
+
+  <span class="cm">// ---- CONSTRUCTOR (same name as class, no return type) ----</span>
+  <span class="cm">// Called automatically when you write: new Ship(100, 200)</span>
+  <span class="fn">Ship</span>(<span class="kw">float</span> startX, <span class="kw">float</span> startY) {
+    x = startX;              <span class="cm">// assign parameter to attribute</span>
+    y = startY;
+    <span class="kw">float</span> angle = <span class="fn">random</span>(<span class="num">6.28</span>);   <span class="cm">// random start direction</span>
+    dx = <span class="fn">cos</span>(angle) <span class="op">*</span> <span class="num">2</span>;
+    dy = <span class="fn">sin</span>(angle) <span class="op">*</span> <span class="num">2</span>;
+  }
+
+  <span class="cm">// ---- METHODS (object's behaviour) ----</span>
+  <span class="kw">void</span> <span class="fn">display</span>() {
+    <span class="kw">if</span> (isSelected) { <span class="fn">stroke</span>(<span class="num">255</span>, <span class="num">0</span>, <span class="num">0</span>); }
+    <span class="kw">else</span> { <span class="fn">stroke</span>(<span class="num">255</span>); }
+    <span class="fn">fill</span>(<span class="num">150</span>);
+    <span class="fn">ellipse</span>(x, y, shipSize, shipSize);  <span class="cm">// uses own attributes</span>
+  }
+
+  <span class="kw">void</span> <span class="fn">move</span>() {
+    x += dx;   y += dy;
+    <span class="kw">if</span> (x <span class="op">&lt;</span> <span class="num">0</span> <span class="op">||</span> x <span class="op">&gt;</span> width)  dx <span class="op">*=</span> -<span class="num">1</span>;   <span class="cm">// bounce</span>
+    <span class="kw">if</span> (y <span class="op">&lt;</span> <span class="num">0</span> <span class="op">||</span> y <span class="op">&gt;</span> height) dy <span class="op">*=</span> -<span class="num">1</span>;
+  }
+
+  <span class="kw">void</span> <span class="fn">steer</span>(<span class="kw">char</span> key) {         <span class="cm">// parameter, not global mouseX</span>
+    <span class="kw">if</span> (isSelected) {
+      <span class="kw">if</span> (key == <span class="str">'a'</span>) dx -= <span class="num">0.1</span>;
+      <span class="kw">if</span> (key == <span class="str">'d'</span>) dx += <span class="num">0.1</span>;
+      <span class="kw">if</span> (key == <span class="str">'w'</span>) dy -= <span class="num">0.1</span>;
+      <span class="kw">if</span> (key == <span class="str">'s'</span>) dy += <span class="num">0.1</span>;
+    }
+  }
+
+  <span class="kw">void</span> <span class="fn">select</span>(<span class="kw">float</span> mx, <span class="kw">float</span> my) {
+    <span class="kw">float</span> d = <span class="fn">dist</span>(x, y, mx, my);
+    isSelected = (d <span class="op">&lt;</span> shipSize <span class="op">/</span> <span class="num">2</span>);   <span class="cm">// true if clicked inside</span>
+  }
+}</pre>
+
+  <h3 id="s6-use">Creating and Using Objects — Main Tab</h3>
+  <pre><span class="cm">// 1. Declare globally (variable exists but object doesn't yet)</span>
+Ship alice;
+Ship bob;
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">size</span>(<span class="num">800</span>, <span class="num">600</span>);
+  <span class="cm">// 2. Instantiate — 'new' creates the object in memory</span>
+  alice = <span class="kw">new</span> <span class="fn">Ship</span>(<span class="num">100</span>, <span class="num">100</span>);   <span class="cm">// calls constructor</span>
+  bob   = <span class="kw">new</span> <span class="fn">Ship</span>(<span class="num">400</span>, <span class="num">300</span>);   <span class="cm">// separate object, own x/y</span>
+}
+
+<span class="kw">void</span> <span class="fn">draw</span>() {
+  <span class="fn">background</span>(<span class="num">0</span>);
+  <span class="cm">// 3. Call methods with dot notation: object.method()</span>
+  alice.<span class="fn">display</span>();
+  alice.<span class="fn">move</span>();
+  bob.<span class="fn">display</span>();
+  bob.<span class="fn">move</span>();
+}
+
+<span class="kw">void</span> <span class="fn">keyPressed</span>() {
+  alice.<span class="fn">steer</span>(key);   <span class="cm">// pass the key to each ship</span>
+  bob.<span class="fn">steer</span>(key);
+}
+
+<span class="kw">void</span> <span class="fn">mousePressed</span>() {
+  alice.<span class="fn">select</span>(mouseX, mouseY);
+  bob.<span class="fn">select</span>(mouseX, mouseY);
+}</pre>
+  <div class="tip">💡 alice.x and bob.x are completely separate variables. Changing alice's position never affects bob.</div>
+
+  <h3 id="s6-design">Object Design Principles</h3>
+  <table>
+    <tr><th>Concept</th><th>What it means</th><th>Example</th></tr>
+    <tr><td>Encapsulation</td><td>Bundle data + behaviour together; object manages its own state</td><td>Ship knows its own x, y and how to move itself</td></tr>
+    <tr><td>Association</td><td>Loose relationship — objects exist independently, one might know about another</td><td>Ship avoids asteroids; asteroids exist separately</td></tr>
+    <tr><td>Composition</td><td>Strong "part-of" — component can't exist without the parent</td><td>Ship's force field only exists if the ship exists</td></tr>
+    <tr><td>Aggregation</td><td>Contains another object but it could exist independently</td><td>Ship has a passenger; passenger exists independently</td></tr>
+  </table>
+
+  <h4>Key terminology to know for the handover/exam:</h4>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Attribute</td><td>A variable that belongs to the object (its state data)</td></tr>
+    <tr><td>Constructor</td><td>Special method to create &amp; initialise an object — same name as class, no return type</td></tr>
+    <tr><td>Method</td><td>A function that belongs to a class and operates on its data</td></tr>
+    <tr><td>Method call</td><td><code>objectName.methodName(args)</code></td></tr>
+    <tr><td>Instantiation</td><td>Creating an object with <code>new ClassName(...)</code></td></tr>
+    <tr><td>Instance</td><td>A specific object created from a class blueprint</td></tr>
+    <tr><td>Dot notation</td><td>How you access an object's methods/attributes: <code>alice.x</code>, <code>alice.move()</code></td></tr>
+  </table>
+</section>
+
+<!-- ===================== SECTION 7 ===================== -->
+<section id="s7" class="s7">
+  <div class="sec-header">
+    <span class="sec-num">07</span>
+    <h2 class="sec-title">Arrays</h2>
+    <span class="sec-badge" style="background:var(--red-bg);color:var(--red2)">Week 8–9</span>
+  </div>
+
+  <p>An array stores multiple values of the <strong>same type</strong> in a single named container. Elements are accessed by index, starting at <strong>0</strong>.</p>
+
+  <h3 id="s7-create">Creating Arrays — Two Methods</h3>
+  <pre><span class="cm">// Method 1: Direct initialisation (size inferred from values)</span>
+<span class="kw">float</span>[] starX = { <span class="num">17.0</span>, <span class="num">81.0</span>, <span class="num">277.0</span>, <span class="num">234.0</span>, <span class="num">181.0</span> };
+<span class="cm">// starX.length = 5 automatically</span>
+<span class="cm">// starX[0] = 17.0,  starX[4] = 181.0  (last valid index)</span>
+
+<span class="cm">// Method 2: Allocate space, fill later</span>
+<span class="kw">int</span> numStars = <span class="num">100</span>;
+<span class="kw">float</span>[] starX = <span class="kw">new float</span>[numStars];   <span class="cm">// all zeros initially</span>
+<span class="kw">float</span>[] starY = <span class="kw">new float</span>[numStars];
+
+<span class="cm">// Fill in setup() with a loop</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i <span class="op">&lt;</span> numStars; i++) {
+  starX[i] = <span class="fn">random</span>(width);
+  starY[i] = <span class="fn">random</span>(height);
+}</pre>
+
+  <h4>Visualising Array Memory</h4>
+  <div class="mem">
+    <div class="mem-cell"><div class="mem-box mem-highlight">17.0</div><div class="mem-idx">[0]</div></div>
+    <div class="mem-cell"><div class="mem-box">81.0</div><div class="mem-idx">[1]</div></div>
+    <div class="mem-cell"><div class="mem-box">277.0</div><div class="mem-idx">[2]</div></div>
+    <div class="mem-cell"><div class="mem-box">234.0</div><div class="mem-idx">[3]</div></div>
+    <div class="mem-cell"><div class="mem-box">181.0</div><div class="mem-idx">[4]</div></div>
+    <span style="margin-left:1rem;font-size:0.8rem;color:var(--text3);align-self:center">← length = 5<br>last index = 4</span>
+  </div>
+
+  <h3>Accessing and Iterating Arrays</h3>
+  <pre><span class="kw">float</span>[] arr = {<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>};
+
+<span class="cm">// Access individual elements</span>
+arr[<span class="num">0</span>]  <span class="cm">// = 10   (first element)</span>
+arr[<span class="num">3</span>]  <span class="cm">// = 40   (last element)</span>
+arr[<span class="num">4</span>]  <span class="cm">// ❌ ArrayIndexOutOfBoundsException! only indices 0-3 exist</span>
+
+<span class="cm">// Standard iteration — always use .length</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i <span class="op">&lt;</span> arr.length; i++) {
+  <span class="fn">println</span>(arr[i]);
+}
+
+<span class="cm">// Draw stars from arrays</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i <span class="op">&lt;</span> starX.length; i++) {
+  <span class="fn">ellipse</span>(starX[i], starY[i], <span class="num">4</span>, <span class="num">4</span>);
+}</pre>
+  <div class="exam">⚠️ The last valid index is always <code>arr.length - 1</code>. Accessing <code>arr[arr.length]</code> always crashes.</div>
+
+  <h3 id="s7-ref">Arrays Are Reference Types — Critical Concept</h3>
+  <p>An array variable does NOT store the data. It stores a <strong>memory address</strong> pointing to where the data lives. This has important consequences:</p>
+  <pre><span class="cm">// Assigning array variable = copying the ADDRESS, not the data</span>
+<span class="kw">int</span>[] A = {<span class="num">2</span>, <span class="num">3</span>};
+<span class="kw">int</span>[] B = A;       <span class="cm">// B now points to THE SAME array as A</span>
+
+A[<span class="num">1</span>] = <span class="num">17</span>;         <span class="cm">// modifies the shared array</span>
+<span class="fn">println</span>(B[<span class="num">1</span>]);     <span class="cm">// → 17  (not 3!) — same array!</span>
+
+<span class="cm">// Creating a NEW array doesn't affect A</span>
+B = <span class="kw">new int</span>[<span class="num">3</span>];   <span class="cm">// B now points to a NEW array {0, 0, 0}</span>
+<span class="fn">println</span>(A[<span class="num">1</span>]);    <span class="cm">// → 17  (A unchanged)</span></pre>
+
+  <h4>Functions CAN Modify Arrays (Reference Is Passed)</h4>
+  <pre><span class="kw">void</span> <span class="fn">addTwo</span>(<span class="kw">int</span>[] data) {
+  data[<span class="num">0</span>] = data[<span class="num">0</span>] <span class="op">+</span> <span class="num">2</span>;   <span class="cm">// modifies THE ORIGINAL array</span>
+}
+
+<span class="kw">int</span>[] myArray = {<span class="num">10</span>, <span class="num">20</span>};
+<span class="fn">addTwo</span>(myArray);
+<span class="fn">println</span>(myArray[<span class="num">0</span>]);   <span class="cm">// → 12  (was changed!)</span>
+
+<span class="cm">// BUT: reassigning the parameter doesn't affect original</span>
+<span class="kw">void</span> <span class="fn">noEffect</span>(<span class="kw">int</span>[] data) {
+  data = <span class="kw">new int</span>[<span class="num">5</span>];   <span class="cm">// local 'data' now points elsewhere</span>
+  <span class="cm">// original array unchanged</span>
+}</pre>
+  <div class="exam">⚠️ Exam: passing an array to a function and doing <code>data[i] = ...</code> → modifies original. Doing <code>data = new int[n]</code> → does NOT affect original.</div>
+
+  <h3 id="s7-algo">Key Algorithms</h3>
+
+  <h4>Shifting Algorithm — For Trails, Queues</h4>
+  <pre><span class="cm">// Move all elements left by 1, add new value at end</span>
+<span class="cm">// Use this for dust trails, moving windows, etc.</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i <span class="op">&lt;</span> dustX.length <span class="op">-</span> <span class="num">1</span>; i++) {  <span class="cm">// ← note: length-1</span>
+  dustX[i] = dustX[i <span class="op">+</span> <span class="num">1</span>];   <span class="cm">// shift: overwrite with next</span>
+}
+dustX[dustX.length <span class="op">-</span> <span class="num">1</span>] = shipX;  <span class="cm">// add current position at end</span></pre>
+  <div class="warn">⚠️ Loop must go to <code>length - 1</code> not <code>length</code> — otherwise <code>dustX[i+1]</code> goes out of bounds on the last iteration.</div>
+
+  <h4>Finding Minimum Value</h4>
+  <pre><span class="kw">int</span> <span class="fn">findMin</span>(<span class="kw">int</span>[] arr) {
+  <span class="kw">int</span> min = arr[<span class="num">0</span>];          <span class="cm">// assume first is smallest</span>
+  <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i <span class="op">&lt;</span> arr.length; i++) {
+    <span class="kw">if</span> (arr[i] <span class="op">&lt;</span> min) {
+      min = arr[i];            <span class="cm">// update if found smaller</span>
+    }
+  }
+  <span class="kw">return</span> min;
+}</pre>
+
+  <h3 id="s7-obj">Arrays of Objects — Two-Step Creation</h3>
+  <pre><span class="cm">// Declare the array variable globally</span>
+Ship[] fleet;
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">size</span>(<span class="num">800</span>, <span class="num">600</span>);
+
+  <span class="cm">// Step 1: Create the array container (holds REFERENCES, not objects)</span>
+  <span class="cm">// All 5 slots are null — no Ship objects exist yet</span>
+  fleet = <span class="kw">new</span> Ship[<span class="num">5</span>];
+
+  <span class="cm">// Step 2: Create each Ship object and store its reference</span>
+  <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i <span class="op">&lt;</span> fleet.length; i++) {
+    fleet[i] = <span class="kw">new</span> <span class="fn">Ship</span>(<span class="fn">random</span>(width), <span class="fn">random</span>(height));
+  }
+}
+
+<span class="kw">void</span> <span class="fn">draw</span>() {
+  <span class="fn">background</span>(<span class="num">0</span>);
+  <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i <span class="op">&lt;</span> fleet.length; i++) {
+    fleet[i].<span class="fn">display</span>();
+    fleet[i].<span class="fn">move</span>();
+  }
+}
+
+<span class="cm">// Objects interacting with each other (avoid each other)</span>
+<span class="kw">void</span> <span class="fn">draw</span>() {
+  <span class="fn">background</span>(<span class="num">0</span>);
+  <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i <span class="op">&lt;</span> fleet.length; i++) {
+    fleet[i].<span class="fn">avoid</span>(fleet);    <span class="cm">// pass the WHOLE array to each ship</span>
+    fleet[i].<span class="fn">display</span>();
+    fleet[i].<span class="fn">move</span>();
+  }
+}</pre>
+  <div class="exam">⚠️ <code>new Ship[5]</code> gives you 5 <strong>null</strong> slots — NOT 5 Ships. You MUST create each Ship with <code>new Ship(...)</code> in a loop, otherwise you'll get NullPointerException when you try to call a method.</div>
+</section>
+
+<!-- ===================== SECTION 8 ===================== -->
+<section id="s8" class="s8">
+  <div class="sec-header">
+    <span class="sec-num">08</span>
+    <h2 class="sec-title">2D Arrays &amp; Value vs Reference</h2>
+    <span class="sec-badge" style="background:var(--blue-bg);color:var(--blue2)">Week 9–10</span>
+  </div>
+
+  <h3 id="s8-valref">Value Types vs Reference Types — Core Distinction</h3>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title" style="color:var(--green2)">Value Types (primitives)</div>
+      <p style="font-size:0.85rem">int, float, boolean, char. Variable holds the actual data directly.</p>
+      <pre style="font-size:0.78rem"><span class="kw">int</span> a = <span class="num">5</span>;
+<span class="kw">int</span> b = a;    <span class="cm">// b gets its own copy</span>
+a = <span class="num">10</span>;       <span class="cm">// b is still 5</span>
+<span class="fn">println</span>(b);   <span class="cm">// → 5</span></pre>
+      <p style="font-size:0.82rem">Analogy: handing someone a $2 coin. You no longer have it; they have their own separate coin.</p>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--red2)">Reference Types (arrays &amp; objects)</div>
+      <p style="font-size:0.85rem">Variable holds a memory ADDRESS, not the data. Multiple variables can point to the same data.</p>
+      <pre style="font-size:0.78rem"><span class="kw">int</span>[] A = {<span class="num">1</span>, <span class="num">2</span>};
+<span class="kw">int</span>[] B = A;  <span class="cm">// B = same address</span>
+A[<span class="num">0</span>] = <span class="num">99</span>;    <span class="cm">// modifies shared data</span>
+<span class="fn">println</span>(B[<span class="num">0</span>]); <span class="cm">// → 99!</span></pre>
+      <p style="font-size:0.82rem">Analogy: sharing a bank account BSB number. Two people pointing to the same account — changes affect both.</p>
+    </div>
+  </div>
+
+  <h4>Full Reference Example — Step by Step</h4>
+  <pre><span class="kw">int</span>[] A = {<span class="num">2</span>, <span class="num">3</span>};     <span class="cm">// A holds address → [2, 3]</span>
+<span class="kw">int</span>[] B;               <span class="cm">// B = null (no array yet)</span>
+B = <span class="kw">new int</span>[<span class="num">3</span>];       <span class="cm">// B holds address → [0, 0, 0]</span>
+B[<span class="num">1</span>] = A[<span class="num">1</span>];          <span class="cm">// B[1] = 3 (VALUE copied, not reference)</span>
+<span class="cm">// A → [2, 3]    B → [0, 3, 0]  (separate arrays)</span>
+
+B = A;                 <span class="cm">// ← KEY STEP: B now holds same address as A</span>
+<span class="cm">// Both point to the SAME array [2, 3]. Old B array is lost!</span>
+
+A[<span class="num">1</span>] = <span class="num">17</span>;            <span class="cm">// modifies the shared array</span>
+<span class="fn">println</span>(B[<span class="num">1</span>]);        <span class="cm">// → 17 (same array!)</span></pre>
+
+  <h4>null — What Happens If You Forget new</h4>
+  <pre><span class="kw">int</span>[] arr;             <span class="cm">// arr = null (no memory allocated)</span>
+<span class="fn">println</span>(arr[<span class="num">0</span>]);      <span class="cm">// ❌ NullPointerException — crash!</span>
+
+arr = <span class="kw">new int</span>[<span class="num">5</span>];     <span class="cm">// now memory allocated, all zeros</span>
+<span class="fn">println</span>(arr[<span class="num">0</span>]);      <span class="cm">// ✅ → 0</span></pre>
+
+  <h3 id="s8-2d">2D Arrays — An Array of Arrays</h3>
+  <p>A 2D array stores references to other arrays. Think of it as a grid: outer dimension = rows, inner dimension = columns.</p>
+  <pre><span class="cm">// Type: int[][]  means "array of int arrays"</span>
+
+<span class="cm">// Method 1: shorthand for rectangular grid</span>
+<span class="kw">int</span>[][] grid = <span class="kw">new int</span>[<span class="num">3</span>][<span class="num">4</span>];   <span class="cm">// 3 rows, 4 columns, all zeros</span>
+
+<span class="cm">// Method 2: direct initialisation (can be jagged!)</span>
+<span class="kw">int</span>[][] A = { {<span class="num">1</span>, <span class="num">2</span>}, {<span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>} };   <span class="cm">// row 0 has 2, row 1 has 3</span>
+
+<span class="cm">// Access: [row][column]</span>
+grid[<span class="num">0</span>][<span class="num">1</span>] = <span class="num">42</span>;           <span class="cm">// row 0, col 1</span>
+<span class="fn">println</span>(grid[<span class="num">2</span>][<span class="num">3</span>]);      <span class="cm">// row 2, col 3</span>
+
+<span class="cm">// A.length     = number of rows (outer array length)</span>
+<span class="cm">// A[i].length  = number of columns in ROW i</span></pre>
+
+  <h4>Iterating a 2D Array — Always Use Nested Loops</h4>
+  <pre><span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i <span class="op">&lt;</span> A.length; i++) {          <span class="cm">// rows</span>
+  <span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">0</span>; j <span class="op">&lt;</span> A[i].length; j++) {   <span class="cm">// cols in this row</span>
+    <span class="fn">print</span>(A[i][j] + <span class="str">" "</span>);
+  }
+  <span class="fn">println</span>();   <span class="cm">// newline after each row</span>
+}</pre>
+  <div class="tip">💡 Use <code>A[i].length</code> (not <code>A.length</code>) in the inner loop — this handles jagged arrays correctly where each row can have a different number of columns.</div>
+
+  <h4>Sum a 2D Array — Common Exam Function</h4>
+  <pre><span class="kw">float</span> <span class="fn">sum2D</span>(<span class="kw">float</span>[][] data) {
+  <span class="kw">float</span> total = <span class="num">0</span>;
+  <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i <span class="op">&lt;</span> data.length; i++) {
+    <span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">0</span>; j <span class="op">&lt;</span> data[i].length; j++) {
+      total += data[i][j];
+    }
+  }
+  <span class="kw">return</span> total;
+}</pre>
+
+  <h4>Manual Allocation of 2D Array (Jagged)</h4>
+  <pre><span class="kw">int</span>[][] jag = <span class="kw">new int</span>[<span class="num">3</span>][];   <span class="cm">// 3 rows, inner arrays null</span>
+jag[<span class="num">0</span>] = <span class="kw">new int</span>[<span class="num">2</span>];          <span class="cm">// row 0: 2 elements</span>
+jag[<span class="num">1</span>] = <span class="kw">new int</span>[<span class="num">4</span>];          <span class="cm">// row 1: 4 elements</span>
+jag[<span class="num">2</span>] = <span class="kw">new int</span>[<span class="num">1</span>];          <span class="cm">// row 2: 1 element</span>
+<span class="cm">// jag[0][2] ← IndexOutOfBounds! row 0 only has indices 0 and 1</span></pre>
+</section>
+
+<!-- ===================== SECTION 9 — CHECKLIST ===================== -->
+<section id="s9" class="s9">
+  <div class="sec-header">
+    <span class="sec-num">09</span>
+    <h2 class="sec-title">Exam Prep &amp; Checklist</h2>
+    <span class="sec-badge" style="background:var(--orange-bg);color:var(--orange2)">Before the exam</span>
+  </div>
+
+  <div class="card" style="margin-bottom:1.5rem">
+    <div class="card-title" style="font-size:1rem;color:var(--orange2)">Top Exam Traps — Review These First</div>
+    <table style="margin-top:0.5rem">
+      <tr><th>Trap</th><th>Common mistake</th><th>Correct answer</th></tr>
+      <tr><td>int division</td><td>Thinking <code>3/5</code> = 0.6</td><td><code>3/5</code> = <strong>0</strong> (truncated)</td></tr>
+      <tr><td>Type casting</td><td>Thinking <code>int(3.9)</code> = 4</td><td><code>int(3.9)</code> = <strong>3</strong> (truncates)</td></tr>
+      <tr><td>Array copy</td><td>Thinking <code>B = A</code> copies data</td><td>Copies the address — <strong>same array</strong></td></tr>
+      <tr><td>Array size</td><td>Accessing <code>arr[arr.length]</code></td><td>Last valid index is <code>arr.length - 1</code></td></tr>
+      <tr><td>Object array</td><td>Thinking <code>new Ship[5]</code> makes 5 Ships</td><td>Makes 5 <strong>null</strong> slots — must loop and call <code>new Ship()</code></td></tr>
+      <tr><td>Function return</td><td>Having a non-void function without return on all paths</td><td>Every possible code path must hit a <code>return</code></td></tr>
+      <tr><td>Pass by value</td><td>Thinking function can change caller's int/float</td><td>Primitives are copies — originals unchanged</td></tr>
+      <tr><td>Shadowing</td><td>Thinking local variable changes the global</td><td>Shadowing hides global locally — global unchanged</td></tr>
+      <tr><td>width before size()</td><td>Using width in global variable initialiser</td><td>width = 100 until size() runs</td></tr>
+      <tr><td>if vs else if</td><td>Using separate <code>if</code>s when only one should run</td><td>Use <code>else if</code> so only the first match executes</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="font-size:1rem;color:var(--indigo2);margin-bottom:1rem">✅ Concept Checklist — Tick off as you review</div>
+    <div class="checklist check-grid">
+      <div>
+        <label><input type="checkbox"><span>Predict result of integer vs float division</span></label>
+        <label><input type="checkbox"><span>Explain operator precedence with an example</span></label>
+        <label><input type="checkbox"><span>Use type casting correctly (int vs float)</span></label>
+        <label><input type="checkbox"><span>Use the modulus % operator for wrap-around</span></label>
+        <label><input type="checkbox"><span>Declare global vs local variables correctly</span></label>
+        <label><input type="checkbox"><span>Trace variable shadowing across scopes</span></label>
+        <label><input type="checkbox"><span>Use shorthand operators (+=, -=, ++)</span></label>
+        <label><input type="checkbox"><span>Write a moving animation with draw()</span></label>
+        <label><input type="checkbox"><span>Use AND, OR, NOT in conditions</span></label>
+        <label><input type="checkbox"><span>Write if / else if / else correctly</span></label>
+        <label><input type="checkbox"><span>Explain why else if is different from separate ifs</span></label>
+        <label><input type="checkbox"><span>Write a while loop without an infinite loop</span></label>
+        <label><input type="checkbox"><span>Write a for loop (init, condition, update)</span></label>
+        <label><input type="checkbox"><span>Trace for loop execution step by step</span></label>
+        <label><input type="checkbox"><span>Write nested loops and trace their output</span></label>
+        <label><input type="checkbox"><span>Draw a grid of shapes using nested loops</span></label>
+      </div>
+      <div>
+        <label><input type="checkbox"><span>Write a function with correct syntax</span></label>
+        <label><input type="checkbox"><span>Distinguish parameters vs arguments</span></label>
+        <label><input type="checkbox"><span>Ensure all code paths return a value</span></label>
+        <label><input type="checkbox"><span>Trace nested function calls and output order</span></label>
+        <label><input type="checkbox"><span>Explain pass by value (primitives)</span></label>
+        <label><input type="checkbox"><span>Define a class with attributes + constructor + methods</span></label>
+        <label><input type="checkbox"><span>Instantiate objects and call methods with dot notation</span></label>
+        <label><input type="checkbox"><span>Explain class vs object (blueprint vs instance)</span></label>
+        <label><input type="checkbox"><span>Know the terms: attribute, constructor, method, instance</span></label>
+        <label><input type="checkbox"><span>Create a 1D array (both methods)</span></label>
+        <label><input type="checkbox"><span>Iterate an array with a for loop using .length</span></label>
+        <label><input type="checkbox"><span>Explain reference behaviour (B = A)</span></label>
+        <label><input type="checkbox"><span>Two-step creation of array of objects</span></label>
+        <label><input type="checkbox"><span>Implement the shifting/trail algorithm</span></label>
+        <label><input type="checkbox"><span>Declare and iterate a 2D array with nested loops</span></label>
+        <label><input type="checkbox"><span>Write a function that sums a 2D array</span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.5rem">
+    <div class="card-title" style="color:var(--green2)">Exam Question Types to Expect</div>
+    <ul>
+      <li><strong>Code Runner:</strong> Write a small function (e.g., <code>isEven(int n)</code> returns boolean). Don't include setup()/draw() unless asked. Just the function.</li>
+      <li><strong>Trace the output:</strong> Given code, predict what prints. Walk through line by line, tracking variable values.</li>
+      <li><strong>Fix the bug:</strong> Code has a syntax/logic error — find and fix it.</li>
+      <li><strong>Write an algorithm:</strong> e.g., sum all even numbers in an array, find the minimum, shift elements left.</li>
+      <li><strong>Array parameter questions:</strong> Does the function modify the original? (Yes if you do <code>data[i]=...</code>, No if you do <code>data = new int[n]</code>)</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+const navItems = document.querySelectorAll('.nav-item');
+const sections = document.querySelectorAll('section[id]');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      navItems.forEach(n => {
+        n.classList.toggle('active', n.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-10% 0px -80% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
